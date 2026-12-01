@@ -125,11 +125,6 @@ export function App() {
 
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="lg:col-span-7">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-[#00FFBE] backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00FFBE]" />
-              Carolina Dorantes &amp; Lino Romero · En vivo
-            </div>
-
             <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-white sm:text-5xl lg:text-[3.5rem]">
               Estrategia, ventas con IA{' '}
               <span className="text-[#00FFBE]">y pauta que sí convierte.</span>
