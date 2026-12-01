@@ -115,21 +115,21 @@ export function App() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B111E]/85 via-transparent to-[#0B111E]/40"
         />
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-12 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
-          <div className="lg:col-span-7">
-            <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-white sm:text-5xl lg:text-[3.4rem]">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-5 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
+          <div className="text-center lg:col-span-7 lg:text-left">
+            <h1 className="font-display text-3xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-[3.4rem]">
               Convierte a tu equipo en una máquina de ventas{' '}
               <span className="text-[#00FFBE]">con IA, marketing y pauta.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-lg lg:mx-0">
               En sesiones presenciales de <strong className="text-white">4 horas</strong>,
               empresarios y equipos comerciales aprenden qué implementar —sin teoría de
               relleno— para atraer prospectos calificados, automatizar su seguimiento con IA y
               cerrar más ventas.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-3.5 lg:justify-start">
               <button
                 type="button"
                 onClick={() => setApplyOpen(true)}

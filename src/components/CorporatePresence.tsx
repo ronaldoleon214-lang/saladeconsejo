@@ -36,7 +36,7 @@ export function CorporatePresence() {
         </div>
 
         {/* Pill Selector */}
-        <div className="mt-8 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:justify-start sm:gap-2.5">
           {EVENT_CASES.map((item) => {
             const isSelected = item.id === activeCase.id;
             return (
@@ -44,7 +44,7 @@ export function CorporatePresence() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
                   isSelected
                     ? 'bg-[#0B111E] text-[#00FFBE] shadow-md'
                     : 'bg-white text-slate-600 hover:bg-white/90 hover:text-[#0B111E]'
@@ -122,7 +122,7 @@ export function CorporatePresence() {
           {/* Photo Grid / Collage */}
           <div className="lg:col-span-7">
             {activeCase.photos.length > 3 ? (
-              <div className="grid h-full grid-cols-2 gap-3 sm:auto-rows-[140px] sm:grid-cols-4">
+              <div className="grid h-full auto-rows-[115px] grid-cols-2 gap-3 sm:auto-rows-[140px] sm:grid-cols-4">
                 {activeCase.photos.map((photo, index) => {
                   const spanClass =
                     index === 0
