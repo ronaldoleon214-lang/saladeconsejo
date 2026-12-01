@@ -186,27 +186,44 @@ export function CorporatePresence() {
                   </div>
 
                   {item.photos.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => openLightbox(item, 0)}
-                      className="group relative block w-full overflow-hidden rounded-3xl bg-white shadow-sm"
+                    <div
+                      className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1"
+                      onTouchStart={(e) => e.stopPropagation()}
+                      onTouchMove={(e) => e.stopPropagation()}
+                      onTouchEnd={(e) => e.stopPropagation()}
                     >
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B111E]">
-                        <img
-                          src={item.photos[0].src}
-                          alt={item.photos[0].caption}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between bg-white px-4 py-2.5 text-left">
-                        <span className="line-clamp-1 text-xs font-semibold text-[#0B111E]">
-                          {item.photos[0].caption}
-                        </span>
-                        <span className="shrink-0 pl-2 text-xs font-bold text-[#059669]">
-                          Ampliar
-                        </span>
-                      </div>
-                    </button>
+                      {item.photos.map((photo, pIdx) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => openLightbox(item, pIdx)}
+                          className={`group relative shrink-0 snap-start overflow-hidden rounded-3xl bg-white shadow-sm ${
+                            item.photos.length > 1 ? 'w-[84%]' : 'w-full'
+                          }`}
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B111E]">
+                            <img
+                              src={photo.src}
+                              alt={photo.caption}
+                              className="h-full w-full object-contain"
+                            />
+                            {item.photos.length > 1 && (
+                              <span className="absolute right-2.5 top-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+                                {pIdx + 1} / {item.photos.length}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center justify-between bg-white px-4 py-2.5 text-left">
+                            <span className="line-clamp-1 text-xs font-semibold text-[#0B111E]">
+                              {photo.caption}
+                            </span>
+                            <span className="shrink-0 pl-2 text-xs font-bold text-[#059669]">
+                              Ampliar
+                            </span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>
