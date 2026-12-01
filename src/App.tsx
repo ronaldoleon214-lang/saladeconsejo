@@ -99,27 +99,31 @@ export function App() {
     <div className="min-h-screen bg-[#F5F7F9] text-[#0B111E]">
       <Navbar />
 
-      {/* BRIGHT EDITORIAL HERO CON CARRUSEL DE CARO Y LINO */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-[#F5F7F9] via-white to-[#E6F7F1]">
+      {/* DARK EDITORIAL HERO WITH VISIBLE REAL-EVENT BACKGROUND */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#0B111E]">
         <img
           src="/images/eventos/academia/01.jpg"
           alt="Taller presencial de Inteligencia Artificial por Ideas Disruptivas"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.09] grayscale"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#00E5A3]/20 blur-[110px]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B111E]/95 via-[#0B111E]/70 to-[#0B111E]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B111E]/85 via-transparent to-[#0B111E]/40"
         />
 
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-12 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
           <div className="lg:col-span-7">
-            <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-[#0B111E] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-white sm:text-5xl lg:text-[3.4rem]">
               Convierte a tu equipo en una máquina de ventas{' '}
-              <span className="text-[#059669]">con IA, marketing y pauta.</span>
+              <span className="text-[#00FFBE]">con IA, marketing y pauta.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              En sesiones presenciales de <strong className="text-[#0B111E]">4 horas</strong>,
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              En sesiones presenciales de <strong className="text-white">4 horas</strong>,
               empresarios y equipos comerciales aprenden qué implementar —sin teoría de
               relleno— para atraer prospectos calificados, automatizar su seguimiento con IA y
               cerrar más ventas.
@@ -137,7 +141,7 @@ export function App() {
 
               <a
                 href="#trayectoria"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0B111E] shadow-sm ring-1 ring-slate-200 transition-all hover:bg-slate-50"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20"
               >
                 Ver eventos realizados
               </a>
@@ -149,7 +153,7 @@ export function App() {
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[#0B111E] shadow-[0_24px_60px_rgba(11,17,30,0.18)]">
+            <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-[#121A2B] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
               <div className="relative aspect-[4/4.6] w-full overflow-hidden sm:aspect-[4/4.2]">
                 {HERO_SLIDES.map((slide, index) => (
                   <img
