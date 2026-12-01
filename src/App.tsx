@@ -99,13 +99,20 @@ export function App() {
     <div className="min-h-screen bg-[#F5F7F9] text-[#0B111E]">
       <Navbar />
 
-      {/* EDITORIAL HERO CON FONDO ARQUITECTÓNICO Y CARRUSEL DE CARO Y LINO */}
+      {/* EDITORIAL HERO CON FONDO REAL DE EVENTO Y CARRUSEL DE CARO Y LINO */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#0B111E]">
         <img
-          src="/images/hero-bg.jpg"
-          alt=""
+          src="/images/eventos/academia/01.jpg"
+          alt="Taller presencial de Inteligencia Artificial por Ideas Disruptivas"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-40 blur-[1.5px]"
+        />
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B111E] via-[#0B111E]/85 to-[#0B111E]/70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B111E] via-transparent to-[#0B111E]/60"
         />
         <div
           aria-hidden="true"
