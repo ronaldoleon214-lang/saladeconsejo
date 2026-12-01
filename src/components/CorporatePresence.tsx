@@ -7,6 +7,8 @@ export function CorporatePresence() {
   const [lightboxCase, setLightboxCase] = useState<EventCase | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   const activeIndex = Math.max(
     0,
@@ -26,16 +28,23 @@ export function CorporatePresence() {
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
+    setIsDragging(true);
+    setDragOffset(0);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
+  const handleTouchMove = (e: React.TouchEvent) => {
     if (touchStartX === null) return;
-    const diff = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(diff) > 45) {
-      if (diff < 0) goNextCase();
+    setDragOffset(e.touches[0].clientX - touchStartX);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX !== null && Math.abs(dragOffset) > 65) {
+      if (dragOffset < 0) goNextCase();
       else goPrevCase();
     }
     setTouchStartX(null);
+    setIsDragging(false);
+    setDragOffset(0);
   };
 
   const openLightbox = (eventCase: EventCase, startIndex = 0) => {
@@ -122,12 +131,91 @@ export function CorporatePresence() {
           </button>
         </div>
 
-        {/* Featured Active Case (swipeable left/right on mobile) */}
+        {/* Mobile Smooth Sliding Infinite Carousel */}
         <div
-          className="mt-5 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-stretch"
+          className="mt-5 overflow-hidden lg:hidden"
           onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
+          <div
+            className={`flex ${
+              isDragging ? 'transition-none' : 'transition-transform duration-300 ease-out'
+            }`}
+            style={{
+              transform: `translate3d(calc(-${activeIndex * 100}% + ${dragOffset}px), 0, 0)`,
+            }}
+          >
+            {EVENT_CASES.map((item) => (
+              <div key={item.id} className="w-full shrink-0 pr-0">
+                <div className="space-y-4">
+                  <div className="rounded-3xl bg-white p-6 shadow-sm">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#059669]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Building2 className="h-3.5 w-3.5" />
+                        {item.sector}
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center gap-1 text-slate-500">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {item.location}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-2xl font-bold text-[#0B111E]">
+                      {item.organization}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#059669]">{item.focus}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                      {item.summary}
+                    </p>
+
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                      <span className="text-xs font-medium text-slate-500">
+                        {item.photos.length} fotografías
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openLightbox(item, 0)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#00E5A3]/15 px-3.5 py-1.5 text-xs font-bold text-[#047857]"
+                      >
+                        <Camera className="h-3.5 w-3.5" />
+                        Ver galería
+                      </button>
+                    </div>
+                  </div>
+
+                  {item.photos.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(item, 0)}
+                      className="group relative block w-full overflow-hidden rounded-3xl bg-white shadow-sm"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B111E]">
+                        <img
+                          src={item.photos[0].src}
+                          alt={item.photos[0].caption}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between bg-white px-4 py-2.5 text-left">
+                        <span className="line-clamp-1 text-xs font-semibold text-[#0B111E]">
+                          {item.photos[0].caption}
+                        </span>
+                        <span className="shrink-0 pl-2 text-xs font-bold text-[#059669]">
+                          Ampliar
+                        </span>
+                      </div>
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Featured Active Case */}
+        <div className="mt-8 hidden gap-6 lg:grid lg:grid-cols-12 lg:items-stretch">
           <div className="flex flex-col justify-between rounded-3xl bg-white p-7 shadow-sm sm:p-9 lg:col-span-5">
             <div>
               <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#059669]">
