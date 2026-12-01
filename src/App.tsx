@@ -228,26 +228,6 @@ export function App() {
               </div>
             </div>
           </div>
-
-          {/* CTA de conversión intermedio */}
-          <div className="mt-7 flex flex-col items-center justify-between gap-4 rounded-3xl bg-[#0B111E] px-7 py-6 text-center text-white sm:flex-row sm:text-left">
-            <div>
-              <p className="font-display text-lg font-bold sm:text-xl">
-                ¿Quieres apartar lugar o llevar Sala de Consejo a tu empresa?
-              </p>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
-                Cotiza una sesión privada de 4 horas o reserva para la próxima edición abierta.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setApplyOpen(true)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#00E5A3] px-6 py-3 text-xs font-bold text-[#0B111E] shadow-[0_6px_20px_rgba(0,229,163,0.3)] transition-all hover:bg-[#00FFBE]"
-            >
-              Cotizar o apartar lugar
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
         </div>
       </section>
 
@@ -608,26 +588,6 @@ export function App() {
               ))}
             </div>
           </div>
-
-          {/* CTA de conversión intermedio */}
-          <div className="mt-7 flex flex-col items-center justify-between gap-4 rounded-3xl bg-[#0B111E] px-7 py-6 text-center text-white sm:flex-row sm:text-left">
-            <div>
-              <p className="font-display text-lg font-bold sm:text-xl">
-                ¿Quieres apartar lugar o llevar Sala de Consejo a tu empresa?
-              </p>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
-                Cotiza una sesión privada de 4 horas o reserva para la próxima edición abierta.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setApplyOpen(true)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#00E5A3] px-6 py-3 text-xs font-bold text-[#0B111E] shadow-[0_6px_20px_rgba(0,229,163,0.3)] transition-all hover:bg-[#00FFBE]"
-            >
-              Cotizar o apartar lugar
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
         </div>
       </section>
 
@@ -752,26 +712,6 @@ export function App() {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* CTA de conversión intermedio */}
-          <div className="mt-7 flex flex-col items-center justify-between gap-4 rounded-3xl bg-[#0B111E] px-7 py-6 text-center text-white sm:flex-row sm:text-left">
-            <div>
-              <p className="font-display text-lg font-bold sm:text-xl">
-                ¿Quieres apartar lugar o llevar Sala de Consejo a tu empresa?
-              </p>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
-                Cotiza una sesión privada de 4 horas o reserva para la próxima edición abierta.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setApplyOpen(true)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#00E5A3] px-6 py-3 text-xs font-bold text-[#0B111E] shadow-[0_6px_20px_rgba(0,229,163,0.3)] transition-all hover:bg-[#00FFBE]"
-            >
-              Cotizar o apartar lugar
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
           </div>
         </div>
       </section>
