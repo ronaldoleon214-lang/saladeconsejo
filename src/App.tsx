@@ -468,7 +468,7 @@ export function App() {
                 </h2>
               </div>
               <p className="text-xs font-medium text-slate-600">
-                No es un temario obligatorio: se eligen según el enfoque de cada sesión
+                Cada sesión se adapta según lo que tu empresa o evento necesite
               </p>
             </div>
 

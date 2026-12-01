@@ -4,7 +4,7 @@ import { useState } from 'react';
 const NAV_LINKS = [
   { label: 'Formato', href: '#concepto' },
   { label: 'Eventos', href: '#trayectoria' },
-  { label: 'Temario', href: '#metodo' },
+  { label: 'Enfoques', href: '#metodo' },
   { label: 'Speakers', href: '#facilitadores' },
   { label: 'Reservar', href: '#inversion' },
 ];
