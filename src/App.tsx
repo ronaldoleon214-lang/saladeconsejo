@@ -99,45 +99,33 @@ export function App() {
     <div className="min-h-screen bg-[#F5F7F9] text-[#0B111E]">
       <Navbar />
 
-      {/* EDITORIAL HERO CON FONDO REAL DE EVENTO Y CARRUSEL DE CARO Y LINO */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#0B111E]">
+      {/* BRIGHT EDITORIAL HERO CON CARRUSEL DE CARO Y LINO */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-[#F5F7F9] via-white to-[#E6F7F1]">
         <img
           src="/images/eventos/academia/01.jpg"
           alt="Taller presencial de Inteligencia Artificial por Ideas Disruptivas"
-          className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-40 blur-[1.5px]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.09] grayscale"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B111E] via-[#0B111E]/85 to-[#0B111E]/70"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B111E] via-transparent to-[#0B111E]/60"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#00E5A3]/10 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 right-0 h-[420px] w-[420px] rounded-full bg-[#00FFBE]/10 blur-[130px]"
+          className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#00E5A3]/20 blur-[110px]"
         />
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-12 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
           <div className="lg:col-span-7">
-            <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-white sm:text-5xl lg:text-[3.5rem]">
-              Estrategia, ventas con IA{' '}
-              <span className="text-[#00FFBE]">y pauta que sí convierte.</span>
+            <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-[#0B111E] sm:text-5xl lg:text-[3.4rem]">
+              Convierte a tu equipo en una máquina de ventas{' '}
+              <span className="text-[#059669]">con IA, marketing y pauta.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              <strong className="text-white">Sala de Consejo</strong> es nuestra conferencia y
-              taller intensivo de 4 horas para que empresarios y equipos comerciales salgan con
-              herramientas reales para atraer clientes, optimizar su marketing y cerrar más
-              ventas.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              En sesiones presenciales de <strong className="text-[#0B111E]">4 horas</strong>,
+              empresarios y equipos comerciales aprenden qué implementar —sin teoría de
+              relleno— para atraer prospectos calificados, automatizar su seguimiento con IA y
+              cerrar más ventas.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => setApplyOpen(true)}
@@ -149,7 +137,7 @@ export function App() {
 
               <a
                 href="#trayectoria"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0B111E] shadow-sm ring-1 ring-slate-200 transition-all hover:bg-slate-50"
               >
                 Ver eventos realizados
               </a>
@@ -161,7 +149,7 @@ export function App() {
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#121A2B] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[#0B111E] shadow-[0_24px_60px_rgba(11,17,30,0.18)]">
               <div className="relative aspect-[4/4.6] w-full overflow-hidden sm:aspect-[4/4.2]">
                 {HERO_SLIDES.map((slide, index) => (
                   <img
