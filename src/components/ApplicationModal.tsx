@@ -1,10 +1,12 @@
-import { CheckCircle2, Send, X } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Send, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface ApplicationModalProps {
   open: boolean;
   onClose: () => void;
 }
+
+const CARO_WHATSAPP = '529936130655';
 
 export function ApplicationModal({ open, onClose }: ApplicationModalProps) {
   const [name, setName] = useState('');
@@ -16,8 +18,24 @@ export function ApplicationModal({ open, onClose }: ApplicationModalProps) {
 
   if (!open) return null;
 
+  const buildWhatsappUrl = () => {
+    const lines = [
+      'Hola Carolina, me interesa *Sala de Consejo*:',
+      '',
+      `• *Nombre:* ${name}`,
+      `• *Empresa:* ${company}`,
+      `• *Modalidad:* ${format}`,
+      `• *WhatsApp:* ${phone}`,
+    ];
+    if (goal.trim()) {
+      lines.push(`• *Temas de interés / reto:* ${goal.trim()}`);
+    }
+    return `https://wa.me/${CARO_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    window.open(buildWhatsappUrl(), '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
@@ -53,8 +71,8 @@ export function ApplicationModal({ open, onClose }: ApplicationModalProps) {
               Solicita tu lugar o cotiza capacitación
             </h3>
             <p className="mt-2 text-sm text-slate-600">
-              Aparta lugar para la próxima edición presencial de 4 horas o lleva esta
-              conferencia-taller a tu empresa o evento.
+              Al enviar, se abrirá WhatsApp directo con Carolina Dorantes con tu solicitud
+              lista para mandar.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -134,7 +152,7 @@ export function ApplicationModal({ open, onClose }: ApplicationModalProps) {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#00E5A3] px-6 py-3.5 text-sm font-bold text-[#0B111E] shadow-[0_8px_24px_rgba(0,229,163,0.3)] transition-colors hover:bg-[#00FFBE]"
               >
                 <Send className="h-4 w-4" />
-                Enviar solicitud
+                Enviar por WhatsApp
               </button>
             </form>
           </>
@@ -144,21 +162,31 @@ export function ApplicationModal({ open, onClose }: ApplicationModalProps) {
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <h3 className="mt-4 font-display text-3xl font-bold text-[#0B111E]">
-              Solicitud registrada
+              Listo para enviar por WhatsApp
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Gracias, <span className="font-semibold text-[#0B111E]">{name}</span>.
-              Revisaremos tu solicitud ({format}) para{' '}
-              <span className="font-semibold text-[#0B111E]">{company}</span> y te
-              contactaremos al <span className="font-semibold text-[#0B111E]">{phone}</span>.
+              Si no se abrió automáticamente, usa el botón de abajo para enviar tu solicitud
+              de <span className="font-semibold text-[#0B111E]">{company}</span> directo al
+              WhatsApp de Carolina.
             </p>
-            <button
-              type="button"
-              onClick={resetAndClose}
-              className="mt-6 rounded-full bg-[#0B111E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#00E5A3] hover:text-[#0B111E]"
-            >
-              Cerrar
-            </button>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <a
+                href={buildWhatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00E5A3] px-6 py-2.5 text-xs font-bold text-[#0B111E] hover:bg-[#00FFBE]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Abrir WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={resetAndClose}
+                className="rounded-full bg-[#0B111E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
+              >
+                Cerrar
+              </button>
+            </div>
           </div>
         )}
       </div>
