@@ -105,7 +105,7 @@ export function App() {
           src="/images/hero-bg.jpg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           aria-hidden="true"
