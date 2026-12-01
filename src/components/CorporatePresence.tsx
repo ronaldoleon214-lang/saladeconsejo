@@ -6,8 +6,37 @@ export function CorporatePresence() {
   const [selectedId, setSelectedId] = useState<string>(EVENT_CASES[0].id);
   const [lightboxCase, setLightboxCase] = useState<EventCase | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  const activeCase = EVENT_CASES.find((c) => c.id === selectedId) ?? EVENT_CASES[0];
+  const activeIndex = Math.max(
+    0,
+    EVENT_CASES.findIndex((c) => c.id === selectedId),
+  );
+  const activeCase = EVENT_CASES[activeIndex] ?? EVENT_CASES[0];
+
+  const goPrevCase = () => {
+    const prevIdx = (activeIndex - 1 + EVENT_CASES.length) % EVENT_CASES.length;
+    setSelectedId(EVENT_CASES[prevIdx].id);
+  };
+
+  const goNextCase = () => {
+    const nextIdx = (activeIndex + 1) % EVENT_CASES.length;
+    setSelectedId(EVENT_CASES[nextIdx].id);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 45) {
+      if (diff < 0) goNextCase();
+      else goPrevCase();
+    }
+    setTouchStartX(null);
+  };
 
   const openLightbox = (eventCase: EventCase, startIndex = 0) => {
     setLightboxCase(eventCase);
@@ -35,8 +64,8 @@ export function CorporatePresence() {
           </p>
         </div>
 
-        {/* Pill Selector */}
-        <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:justify-start sm:gap-2.5">
+        {/* Pill Selector (horizontal scroll on mobile, wrap on desktop) */}
+        <div className="no-scrollbar -mx-6 mt-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-2.5">
           {EVENT_CASES.map((item) => {
             const isSelected = item.id === activeCase.id;
             return (
@@ -44,7 +73,7 @@ export function CorporatePresence() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
                   isSelected
                     ? 'bg-[#0B111E] text-[#00FFBE] shadow-md'
                     : 'bg-white text-slate-600 hover:bg-white/90 hover:text-[#0B111E]'
@@ -56,8 +85,49 @@ export function CorporatePresence() {
           })}
         </div>
 
-        {/* Featured Active Case */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+        {/* Mobile Infinite Swipeable Carousel Controls */}
+        <div className="mt-4 flex items-center justify-between lg:hidden">
+          <button
+            type="button"
+            onClick={goPrevCase}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0B111E] shadow-sm ring-1 ring-slate-200 active:scale-95"
+            aria-label="Organización anterior"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            {EVENT_CASES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedId(item.id)}
+                aria-label={`Ver ${item.organization}`}
+                className={`h-2 rounded-full transition-all ${
+                  item.id === activeCase.id
+                    ? 'w-6 bg-[#0B111E]'
+                    : 'w-2 bg-slate-300'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={goNextCase}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0B111E] shadow-sm ring-1 ring-slate-200 active:scale-95"
+            aria-label="Siguiente organización"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Featured Active Case (swipeable left/right on mobile) */}
+        <div
+          className="mt-5 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-stretch"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className="flex flex-col justify-between rounded-3xl bg-white p-7 shadow-sm sm:p-9 lg:col-span-5">
             <div>
               <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#059669]">
