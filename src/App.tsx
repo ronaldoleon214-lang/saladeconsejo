@@ -131,15 +131,15 @@ export function App() {
             </div>
 
             <h1 className="font-display text-4xl font-extrabold leading-[1.03] text-white sm:text-5xl lg:text-[3.5rem]">
-              Conferencias y capacitación en{' '}
-              <span className="text-[#00FFBE]">IA, marketing, ventas y pauta.</span>
+              Estrategia, ventas con IA{' '}
+              <span className="text-[#00FFBE]">y pauta que sí convierte.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              <strong className="text-white">Sala de Consejo</strong> es nuestro formato intensivo
-              de 4 horas donde empresarios y equipos comerciales abordan inteligencia artificial
-              aplicada, ventas usando IA, marketing y pauta digital según el enfoque de cada edición
-              o empresa.
+              <strong className="text-white">Sala de Consejo</strong> es nuestra conferencia y
+              taller intensivo de 4 horas para que empresarios y equipos comerciales salgan con
+              herramientas reales para atraer clientes, optimizar su marketing y cerrar más
+              ventas.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
