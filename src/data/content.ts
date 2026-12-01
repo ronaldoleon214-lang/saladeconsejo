@@ -205,27 +205,27 @@ export const NOT_FOR_YOU = [
 export const HOW_IT_WORKS = [
   {
     step: '01',
-    title: 'Diagnóstico y Enfoque Comercial',
+    title: 'Enfoque definido según tu objetivo',
     description:
-      'Alineamos tu oferta, tu cliente ideal y los puntos donde hoy estás perdiendo ventas o presupuesto de pauta.',
+      'No es un programa rígido: elegimos el eje central (IA aplicada, ventas, marketing o pauta) según lo que tu empresa, cámara o edición necesita resolver.',
   },
   {
     step: '02',
-    title: 'IA Aplicada en Vivo',
+    title: 'Sesión práctica de 4 horas',
     description:
-      'Ves en tiempo real cómo usar inteligencia artificial para crear mensajes, analizar clientes, preparar guiones y acelerar tu operación.',
+      'Trabajamos con ejemplos reales y demostraciones en vivo para que los asistentes comprendan cómo aplicar cada concepto en su operación.',
   },
   {
     step: '03',
-    title: 'Sistema de Marketing, Pauta y Ventas',
+    title: 'Criterio comercial y herramientas reales',
     description:
-      'Conectamos anuncio, embudo, CRM y cierre comercial en un solo sistema entendible y replicable para tu equipo.',
+      'Según el tema elegido, los participantes conocen herramientas concretas, flujos de IA o estructuras comerciales listas para usar.',
   },
   {
     step: '04',
-    title: 'Ruta de Implementación Inmediata',
+    title: 'Aplicación desde el día siguiente',
     description:
-      'Terminas las 4 horas con plantillas, herramientas y un plan accionable para ejecutar desde el día siguiente.',
+      'Cada asistente o equipo sale con claridad práctica sobre qué implementar de inmediato al terminar la sesión.',
   },
 ];
 
@@ -233,12 +233,12 @@ export const METHOD_PILLARS = [
   {
     title: 'IA Aplicada a Negocios',
     description:
-      'Flujos y prompts concretos para ahorrar horas de trabajo y tomar mejores decisiones comerciales.',
+      'Cómo integrar inteligencia artificial en tareas reales para ahorrar horas de trabajo y mejorar decisiones.',
   },
   {
     title: 'Ventas Usando IA',
     description:
-      'Prospección, calificación, seguimiento y manejo de objeciones asistidos por inteligencia artificial.',
+      'Prospección, calificación, seguimiento y manejo de objeciones apoyados en herramientas de inteligencia artificial.',
   },
   {
     title: 'Marketing y Mensaje de Venta',
@@ -248,17 +248,17 @@ export const METHOD_PILLARS = [
   {
     title: 'Pauta Digital Rentable',
     description:
-      'Estructura de campañas, creativos y segmentación para generar prospectos calificados de forma constante.',
+      'Criterios para estructurar campañas, creativos y segmentación que generen prospectos calificados.',
   },
   {
     title: 'Embudos y CRM',
     description:
-      'Captura y seguimiento ordenado para que ningún prospecto que llega por pauta se quede sin respuesta.',
+      'Cómo ordenar la captura y el seguimiento de oportunidades para que ningún prospecto se pierda.',
   },
   {
-    title: 'Plan de 90 Días',
+    title: 'Marca Personal y Autoridad',
     description:
-      'Hoja de ruta práctica para implementar IA, marketing, pauta y ventas en tu empresa tras las 4 horas.',
+      'Posicionamiento directivo y comercial para que tu empresa o liderazgo genere confianza antes de la primera llamada.',
   },
 ];
 

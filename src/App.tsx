@@ -457,14 +457,14 @@ export function App() {
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]">
-                  Temario Central
+                  Temas &amp; Enfoques
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold text-[#0B111E] sm:text-4xl">
-                  Temas que se pueden abordar
+                  Temas que hemos abordado y se pueden abordar
                 </h2>
               </div>
               <p className="text-xs font-medium text-slate-600">
-                Adaptables a cada edición abierta o capacitación empresarial
+                No es un temario obligatorio: se eligen según el enfoque de cada sesión
               </p>
             </div>
 
