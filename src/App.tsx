@@ -42,7 +42,7 @@ const HERO_SLIDES = [
     position: 'object-[center_20%]',
   },
   {
-    src: '/images/eventos/odontosur/02-hd.jpg',
+    src: '/images/eventos/odontosur/02.png',
     alt: 'Lino Romero impartiendo sesión de Marketing Digital y Marca Personal',
     speaker: 'Lino Romero',
     topic: 'IA aplicada, pauta digital & ventas',
@@ -99,8 +99,14 @@ export function App() {
     <div className="min-h-screen bg-[#F5F7F9] text-[#0B111E]">
       <Navbar />
 
-      {/* EDITORIAL HERO CON CARRUSEL DE CARO Y LINO */}
+      {/* EDITORIAL HERO CON FONDO ARQUITECTÓNICO Y CARRUSEL DE CARO Y LINO */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#0B111E]">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#00E5A3]/10 blur-[120px]"

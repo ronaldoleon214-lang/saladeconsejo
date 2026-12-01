@@ -159,11 +159,11 @@ export function CorporatePresence() {
                   onClick={() => openLightbox(activeCase, 0)}
                   className="group relative overflow-hidden rounded-3xl bg-white shadow-sm sm:col-span-2"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B111E]">
                     <img
                       src={activeCase.photos[0].src}
                       alt={activeCase.photos[0].caption}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-center justify-between bg-white px-5 py-3 text-left">

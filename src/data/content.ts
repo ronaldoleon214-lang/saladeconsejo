@@ -83,11 +83,11 @@ export const EVENT_CASES: EventCase[] = [
     ],
     photos: [
       {
-        src: '/images/eventos/odontosur/01-hd.jpg',
+        src: '/images/eventos/odontosur/01.png',
         caption: 'Ejercicios prácticos con ChatGPT y marketing digital en Odontosur',
       },
       {
-        src: '/images/eventos/odontosur/02-hd.jpg',
+        src: '/images/eventos/odontosur/02.png',
         caption: 'Sesión de Marketing Digital y Marca Personal en Odontosur',
       },
     ],
@@ -112,7 +112,7 @@ export const EVENT_CASES: EventCase[] = [
         caption: 'Taller en Greenville International School — IA práctica para equipos',
       },
       {
-        src: '/images/eventos/colegio-greenvil/01-hd.jpg',
+        src: '/images/eventos/colegio-greenvil/01.png',
         caption: 'Carolina Dorantes y Lino Romero en Greenville International School',
       },
     ],
